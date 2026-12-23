@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yashaswini talakadu vijaykumar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Allura&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+/* ── LIGHT MODE ── */
+:root {
+  --bg:      #ffffff;
+  --bg2:     #f5e8e8;
+  --bg3:     #e8d0d0;
+  --tan:     #D96868;
+  --green:   #4C5C2D;
+  --orange:  #6a7e3f;
+  --red:     #C9182C;
+  --red2:    #782832;
+  --tx:      #2a1010;
+  --txm:     #3a2020;
+  --txl:     #7a5050;
+  --nav-bg:  rgba(255,255,255,0.96);
+  --shadow:  rgba(217,104,104,.13);
+}
+
+/* ── DARK MODE ── */
+[data-theme="dark"] {
+  --bg:      #0a0a0a;
+  --bg2:     #111111;
+  --bg3:     #1c1c1c;
+  --tan:     #D96868;
+  --green:   #6a7e3f;
+  --orange:  #6a7e3f;
+  --red:     #C9182C;
+  --red2:    #782832;
+  --tx:      #eeeae2;
+  --txm:     #c8c4b8;
+  --txl:     #8a9e8e;
+  --nav-bg:  #0a0a0a;
+  --shadow:  rgba(0,0,0,.35);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Source Serif 4','Lora',Georgia,serif;
+  font-size: 16px; line-height: 1.7;
+  color: var(--tx); background: var(--bg);
+  max-width: 920px; margin: 0 auto; padding: 0 28px 20px;
+  transition: background .25s, color .25s;
+  overflow-x: hidden;
+}
+a { color: var(--green); text-decoration: none; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0;
+  background: var(--nav-bg); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bg2);
+  padding: 13px 28px; margin: 0 -28px;
+  z-index: 100; display: flex; align-items: center; flex-wrap: wrap;
+  transition: background .25s, border-color .25s;
+}
+nav a { font-family:'Lora',serif; font-size:15px; color:var(--txm); margin-right:22px; padding:2px 0; border-bottom:2px solid transparent; transition:color .2s,border-color .2s; }
+nav a.home { color:var(--green); font-weight:600; margin-right:32px; }
+nav a:hover { color:var(--orange); border-bottom-color:var(--orange); text-decoration:none; }
+nav .sep { color:var(--txl); margin-right:22px; }
+
+/* dark mode toggle button */
+#theme-btn {
+  margin-left: auto;
+  background: none; border: 1.5px solid var(--bg3);
+  border-radius: 20px; padding: 3px 10px;
+  cursor: pointer; font-size: 13px; color: var(--txl);
+  font-family: 'Lora',serif;
+  transition: all .2s;
+  display: flex; align-items: center; gap: 5px;
+}
+#theme-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ── BIO ── */
+#about { display:grid; grid-template-columns:210px 1fr; gap:44px; padding:48px 0 20px; align-items:start; }
+
+.bio-left { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.photo-wrap {
+  width:200px; height:200px; border-radius:50%;
+  overflow:hidden; border:3px solid var(--bg2);
+  box-shadow:0 3px 18px var(--shadow);
+  background:var(--bg2); transition: border-color .25s;
+}
+.photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+.photo-wrap .fallback {
+  width:100%; height:100%; font-size:72px;
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  display:flex; align-items:center; justify-content:center;
+}
+.social-row { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
+.social-row a { display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; border:1.5px solid var(--bg3); transition:all .2s; }
+.social-row a:hover { background:var(--orange); border-color:var(--orange); text-decoration:none; }
+.social-row a:hover svg { fill:white; }
+.social-row svg { width:14px; height:14px; fill:var(--tan); transition:fill .2s; }
+.contact-link { font-size:13px; color:var(--txl); border-bottom:1px dotted var(--bg3); }
+.contact-link:hover { color:var(--orange); text-decoration:none; }
+.anon-link { margin-top:2px; }
+.contact-email { font-family: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; letter-spacing:-0.01em; font-size:13.5px; color:var(--txm); margin:2px 0 6px; text-align:center; }
+.social-links { font-size:14px; text-align:center; margin-bottom:8px; color:var(--txm); }
+.social-links a { color:var(--green); border-bottom:1.5px solid var(--tan); padding-bottom:1px; }
+.social-links a:hover { color:var(--orange); border-color:var(--orange); text-decoration:none; }
+
+.bio-right h1 { font-family:'Amiri',serif; font-size:50px; font-weight:700; color:var(--green); line-height:1.05; margin-bottom:0px; }
+.bio-right h1 .arabic-name { display:block; font-size:43px; font-weight:400; color:var(--tan); font-style:italic; line-height:1.3; margin-top:2px; }
+.phonetic { font-size:14px; color:var(--txl); font-style:italic; margin-bottom:5px; }
+.hello { font-family:'Allura',cursive; font-size:32px; color:var(--tan); margin-bottom:0px; margin-right:8px; font-weight:400; letter-spacing:1px; display:inline; line-height:1; }
+.email-line { font-size:14px; color:var(--txm); margin-bottom:14px; }
+.quicklinks { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:18px; font-size:14px; }
+.quicklinks a { border-bottom:1.5px solid var(--tan); padding-bottom:1px; color:var(--green); }
+.quicklinks a:hover { border-color:var(--orange); color:var(--orange); text-decoration:none; }
+.bio-right p { font-size:15.5px; line-height:1.78; color:var(--txm); margin-bottom:13px; }
+.bio-right p strong { color:var(--tx); }
+.bio-right p a { border-bottom:1px dotted var(--tan); }
+.bio-right p a:hover { text-decoration:none; border-color:var(--orange); color:var(--orange); }
+
+/* ── SECTION HEADERS ── */
+h3.sec {
+  font-family:'Amiri',serif; font-size:26px; color:var(--green);
+  margin:44px 0 14px; padding-bottom:5px; border-bottom:1.5px solid var(--bg2);
+}
+
+/* ── INTERESTS ── */
+#interests ul { list-style:none; padding:4px 0; }
+#interests li { padding:4px 0 4px 18px; font-size:15.5px; color:var(--txm); position:relative; }
+#interests li::before { content:'◆'; position:absolute; left:0; top:8px; color:var(--orange); font-size:8px; }
+
+/* ── NEWS SCROLL BOX ── */
+.news-wrap { position: relative; }
+
+.news-scroll-box {
+  max-height: 230px;
+  overflow-y: scroll;
+  border: 1px solid var(--bg3);
+  border-radius: 4px;
+  padding: 10px 6px 10px 14px;
+  background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--tan) var(--bg2);
+  scrollbar-gutter: stable;
+}
+.news-scroll-box::-webkit-scrollbar { width: 8px; display: block; }
+.news-scroll-box::-webkit-scrollbar-track {
+  background: var(--bg2);
+  border-radius: 0 4px 4px 0;
+  border-left: 1px solid var(--bg3);
+}
+.news-scroll-box::-webkit-scrollbar-thumb {
+  background: var(--red2);
+  border-radius: 4px;
+  border: 2px solid var(--bg2);
+  min-height: 30px;
+}
+.news-scroll-box::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+/* scroll hint fade at bottom */
+.news-wrap::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 9px;
+  height: 32px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none; border-radius: 0 0 4px 0;
+  transition: opacity .3s;
+}
+.news-wrap.scrolled-end::after { opacity: 0; }
+
+.news-sub { font-family:'Lora',serif; font-size:12px; font-weight:600; color:var(--txl); text-transform:uppercase; letter-spacing:.08em; margin:12px 0 5px; padding-left:2px; }
+.news-sub:first-child { margin-top:2px; }
+
+.news-list { list-style:none; }
+.news-list li { padding:3px 0 3px 2px; font-size:15px; color:var(--txm); line-height:1.6; }
+.news-list li strong { color:var(--tx); font-weight:700; }
+.news-list a { color:var(--tan); }
+.news-list a:hover { color:var(--orange); text-decoration:underline; }
+
+/* ── PUBLICATIONS ── */
+.pub-note { font-size:13px; color:var(--txl); margin-bottom:18px; }
+.pub-item { display:grid; grid-template-columns:150px 1fr; gap:20px; padding:20px 0; border-bottom:1px solid var(--bg2); align-items:start; }
+.pub-item:last-child { border-bottom:none; }
+.pub-thumb { width:150px; height:100px; border-radius:4px; border:1px solid var(--bg3); background:var(--bg2); flex-shrink:0; display:flex; align-items:center; justify-content:center; overflow:hidden; transition: background .25s; }
+.pub-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.pub-thumb-placeholder { font-size:11px; color:var(--txl); font-family:'Lora',serif; font-style:italic; text-align:center; padding:8px; line-height:1.4; }
+.pub-title { font-family:'Lora',serif; font-size:15px; font-weight:600; color:var(--tx); line-height:1.4; margin-bottom:4px; }
+.pub-title a { color:var(--tx); border-bottom:1px solid var(--bg2); }
+.pub-title a:hover { color:var(--green); text-decoration:none; border-color:var(--tan); }
+.pub-authors { font-size:13.5px; color:var(--txl); margin-bottom:2px; line-height:1.5; }
+.pub-authors strong { color:var(--green); }
+.pub-venue { font-size:13.5px; color:var(--txm); font-style:italic; margin-bottom:8px; }
+.pub-actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; font-size:13.5px; }
+.pub-actions a { color:var(--green); border-bottom:1px solid var(--tan); padding-bottom:1px; transition:color .2s,border-color .2s; }
+.pub-actions a:hover { color:var(--orange); border-color:var(--orange); text-decoration:none; }
+.toggle-btn { background:none; border:none; cursor:pointer; font-family:'Source Serif 4',serif; font-size:13.5px; color:var(--txl); border-bottom:1px dotted var(--bg3); padding:0; transition:color .2s; }
+.toggle-btn:hover { color:var(--orange); }
+.collapsible { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+.collapsible.open { max-height:500px; }
+.collapsible p { margin-top:10px; font-size:14px; color:var(--txm); line-height:1.75; background:var(--bg2); padding:12px 14px; border-left:3px solid var(--tan); border-radius:0 4px 4px 0; }
+.collapsible pre { margin-top:10px; font-size:11px; color:var(--txl); background:var(--bg2); padding:12px 14px; border-left:3px solid var(--bg3); border-radius:0 4px 4px 0; overflow-x:auto; white-space:pre-wrap; font-family:'Courier New',monospace; line-height:1.6; }
+
+/* ── TALKS ── */
+.talk-item { display:flex; gap:10px; padding:5px 0; border-bottom:1px solid var(--bg2); font-size:15px; color:var(--txm); align-items:baseline; }
+.talk-item:last-child { border-bottom:none; }
+.talk-type { font-family:'Lora',serif; font-size:12px; font-weight:600; color:var(--txl); text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; min-width:44px; padding-top:2px; }
+.talk-item a { color:var(--green); border-bottom:1px dotted var(--tan); }
+.talk-item a:hover { color:var(--orange); border-color:var(--orange); text-decoration:none; }
+
+/* ── BLOG ── */
+.blog-list { list-style:none; }
+.blog-list li { padding:10px 0; border-bottom:1px solid var(--bg2); display:flex; gap:16px; align-items:baseline; }
+.blog-list li:last-child { border-bottom:none; }
+.blog-date { font-family:'Lora',serif; font-size:13px; color:var(--txl); white-space:nowrap; min-width:85px; }
+.blog-link { font-family:'Lora',serif; font-size:15px; font-weight:600; color:var(--tx); border-bottom:1px solid var(--bg2); }
+.blog-link:hover { color:var(--orange); border-color:var(--orange); text-decoration:none; }
+.blog-desc { font-size:13.5px; color:var(--txl); margin-top:2px; }
+
+/* ── FOOTER ── */
+.footer { margin-top:40px; text-align:center; border-top:1px solid var(--bg2); padding: 16px 0 12px; }
+.footer p { font-size:13px; color:var(--txl); font-family:'Lora',serif; font-style:italic; }
+
+@media(max-width:680px){
+  body{padding:0 18px 18px;}
+  nav{padding:10px 18px; margin:0 -18px; gap:8px 14px; align-items:center;}
+  nav a{margin-right:0;font-size:13px;}
+  nav a.home{margin-right:0; flex-basis:100%; font-size:15px;}
+  nav .sep{display:none;}
+  #theme-btn{margin-left:0; padding:2px 9px;}
+  #about{grid-template-columns:112px minmax(0,1fr); gap:18px; padding:32px 0 10px;}
+  .bio-left{flex-direction:column;align-items:center;}
+  .photo-wrap{width:104px;height:104px;flex-shrink:0;}
+  .social-row{gap:5px;}
+  .social-row a{width:27px;height:27px;}
+  .contact-email{font-size:11.5px; overflow-wrap:anywhere; line-height:1.35;}
+  .social-links{font-size:12.5px;}
+  .contact-link{font-size:12px; text-align:center;}
+  .bio-right h1{font-size:32px;}
+  .bio-right h1 .arabic-name{font-size:26px;}
+  .bio-right p{font-size:14.5px; line-height:1.68;}
+  .hello{font-size:28px;}
+  h3.sec{font-size:24px; margin-top:34px;}
+  .pub-item{grid-template-columns:1fr; gap:10px; padding:18px 0;}
+  .pub-thumb{width:100%; max-width:260px; height:auto; aspect-ratio:3 / 2;}
+  .pub-actions{gap:8px 12px;}
+  .talk-item{align-items:flex-start; flex-direction:column; gap:2px;}
+  .blog-list li{display:block;}
+  .blog-date{display:block; min-width:0; margin-bottom:2px;}
+}
+</style>
+</head>
+<body id="page-top">
+
+<nav>
+  <a href="#page-top" class="home">Yashaswini</a>
+  <a href="#about">About</a>
+  <a href="#pubs">Publications</a>
+  <a href="#talks">Talks</a>
+  <a href="#news">News</a>
+  <a href="#blog">Blog</a>
+
+  <button id="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">
+    <span id="theme-icon">🌙</span>
+    <span id="theme-label">dark</span>
+  </button>
+</nav>
+
+<!-- BIO -->
+<div id="about">
+  <div class="bio-left">
+    <div class="photo-wrap">
+      <img src="images/bio_background.png" alt="Yashaswini Talakadu vijaykumar">
+    </div>
+    <div class="social-row">
+      <a href="https://scholar.google.com/citations?user=WeLkQP8AAAAJ" target="_blank" title="Google Scholar">
+        <svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
+      </a>
+      <a href="https://x.com/Yashaswini_tv" target="_blank" title="Twitter">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://github.com/yashaswini-talakaduvijaykumar" target="_blank" title="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/yashaswinitv161" target="_blank" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+    </div>
+  <p class="contact-email">yashaswinitalakaduvijaykumar16🌸gmail.com</p>
+  <p class="social-links">
+    <a href="/files/cv/cv_yashaswini.pdf" target="_blank">Vitae</a> ⋅
+    <a href="bio.html">Bio</a> ⋅
+    <a href="fun.html">Misc</a>
+  </p>
+  <a class="contact-link" href="https://www.admonymous.co/yashaswini-tv" target="_blank">Anonymous feedback</a>
+  </div>
+
+  <div class="bio-right">
+    <h1>Yashaswini Talakadu Vijaykumar</h1>
+<p class="phonetic">Artificial Intelligence & Machine Learning Researcher</p>
+
+    <p><span class="hello">Hello!</span> I'm  Yashaswini Talakadu Vijaykumar, an AI and Machine Learning researcher with a particular interest in deep learning, foundation models,large language models, and trustworthy AI. I am fascinated by the mathematical and computational foundations of intelligence, especially how neural networks learn, reason,generalize, and make reliable decisions in complex environments.</p>
+
+
+    <p>I hold a Postgraduate Diploma from <a href="https://www.qmul.ac.uk/" target="_blank"><strong>Queen Mary University of London</strong></a>,awarded with Merit, and a Bachelor of Engineering from <strong>Mysore Royal Institute of Technology</strong>, India.I am planning to pursue an MSc in Artificial Intelligence and Machine Learning at the <a href="https://www.hull.ac.uk/" target="_blank"><strong>University of Hull</strong></a>.</p>
+
+    <p>>My professional background includes three years of research assistant experience and six months of demonstrator experience. My long-term research ambition is to develop reliable, interpretable, and generalizable machine learning reliable, systems and pursue doctoral research in artificial intelligence.</p>
+
+   <p style="font-size: 14px; color: var(--txl); margin-top: 20px;"> I grew up in a small town in India before moving to the United Kingdom, a journey that broadened my horizons and shaped my perspective on life, learning, and research. Beyond artificial intelligence, I am passionate about Indian classical dance, which keeps me connected to my cultural roots and allows me to express my creativity. I also love reading books and exploring different ideas and perspectives. I find joy in the balance between scientific curiosity and artistic expression.
+
+</p>
+
+    <h3 class="sec" id="interests">Research Interests</h3>
+    <ul>
+      <li>Problem solving and reasoning in AI</li>
+      <li>AI for scientific discovery and mathematics</li>
+      <li>Generalization and robustness in neural networks</li>
+      <li>Interpretability of deep neural networks</li>
+    </ul>
+  </div>
+</div>
+
+<!-- NEWS -->
+<h3 class="sec" id="news">News</h3>
+<div class="news-wrap" id="news-wrap">
+  <div class="news-scroll-box" id="news-box">
+    <p class="news-sub">News</p>
+    <ul class="news-list">
+      <li><strong>2026-11</strong> Submitted a sole-author research manuscript to <strong>IEEE ISBI 2027</strong>, Switzerland. Currently under review.</li>
+      <li><strong>2026-08</strong> Published my first-author research paper on EEG-based emotional stress recognition in <strong>IJARIIE</strong>. </li>
+      <li><strong>2026-07</strong> Delivered an oral research presentation at the <strong>AI+ Conference 2026</strong>,Babbage Lecture Theatre, Cambridge, United Kingdom. </li>
+      <li><strong>2025-07</strong> Received a joint industrial design registration certificate from the <strong>Patent Office, Government of India</strong>,for a Machine Learning-Based Customer Feedback Processing Device.</li>
+      <li><strong>2023-11</strong> Published my first-author research paper, "Implementation of Hybrid Power Generation System Using Arduino Controller," in <strong>IJARIIE</strong>. </li>
+    </ul>
+  </div>
+</div>
+
+<!-- PUBLICATIONS -->
+<h3 class="sec" id="pubs">Selected Publications</h3>
+<!-- Publication 1 -->
+<div class="pub-item">
+  <div class="pub-thumb">
+    <div class="pub-thumb-placeholder">
+      EEG &amp; Emotional Stress Recognition
+    </div>
+  </div>
+  <div>
+    <div class="pub-title">
+      Development of EEG and Psycho Physiological Signals
+      Analysis for Emotional Strain &amp; Stress Recognition
+    </div>
+
+    <div class="pub-authors">
+      <strong>Yashaswini T V</strong>, Mahanthesha U
+    </div>
+
+    <div class="pub-venue">
+      <em>IJARIIE, Volume 12, Issue 5, 2026</em>
+    </div>
+
+    <div class="pub-actions">
+      <button class="toggle-btn" onclick="tog(this, 'abs1')">
+        Abstract
+      </button>
+      <button class="toggle-btn" onclick="tog(this, 'bib1')">
+        BibTeX
+      </button>
+    </div>
+
+    <div class="collapsible" id="abs1">
+      <p>This research investigates emotional stress recognition
+      using EEG and multimodal psychophysiological signals.
+      The methodology combines wavelet coefficients, nonlinear
+      feature extraction, and an Elman neural network classifier,
+      reporting a classification accuracy of 82.7% across two
+      emotional states.</p>
+    </div>
+
+    <div class="collapsible" id="bib1">
+      <pre>@article{yashaswini2026eeg,
+  title={Development of EEG and Psycho Physiological Signals
+  Analysis for Emotional Strain and Stress Recognition},
+  author={Yashaswini, T V and Mahanthesha, U},
+  journal={IJARIIE},
+  volume={12},
+  number={5},
+  pages={401--408},
+  year={2026}
+}</pre>
+    </div>
+  </div>
+</div>
+
+
+<!-- Publication 2 -->
+<div class="pub-item">
+  <div class="pub-thumb">
+    <div class="pub-thumb-placeholder">
+      Hybrid Power Generation
+    </div>
+  </div>
+  <div>
+    <div class="pub-title">
+      Implementation of Hybrid Power Generation
+      System Using Arduino Controller
+    </div>
+
+    <div class="pub-authors">
+      <strong>Yashaswini T V</strong>, Mahanthesha U
+    </div>
+
+    <div class="pub-venue">
+      <em>IJARIIE, Volume 9, Issue 4, 2023</em>
+    </div>
+
+    <div class="pub-actions">
+      <button class="toggle-btn" onclick="tog(this, 'bib2')">
+        BibTeX
+      </button>
+    </div>
+
+    <div class="collapsible" id="bib2">
+      <pre>@article{yashaswini2023hybrid,
+  title={Implementation of Hybrid Power GenerationSystem Using Arduino Controller},author={Yashaswini, T V and Mahanthesha, U}, journal={IJARIIE},volume={9}, number={4},year={2023}}</pre>
+    </div>
+  </div>
+</div>
+
+  <!-- TALKS -->
+<h3 class="sec" id="talks">Talks</h3>
+
+<div class="talk-item">
+  <span class="talk-type">Oral Talk</span>
+  <span>
+    <strong>Explainable AI-driven Predictive Analytics
+    Framework for Intelligent Healthcare Decision-Support
+    Systems</strong>
+    <br>
+    AI+ Conference 2026, Cambridge, United Kingdom.
+    <br>
+    <em>Babbage Lecture Theatre, 15 August 2026.</em>
+  </span>
+</div>
+
+  <!-- BLOG -->
+<h3 class="sec" id="blog">Blog</h3>
+
+<ul class="blog-list">
+
+  <li>
+    <span class="blog-date">Coming soon</span>
+    <div>
+      <strong class="blog-link">Reflections on Presenting My Research in Cambridge</strong>
+      <div class="blog-desc">
+        My experience delivering an oral presentation at
+        the AI+ Conference 2026 and exploring the
+        international AI research community.
+      </div>
+    </div>
+  </li>
+
+  <li>
+    <span class="blog-date">Coming soon</span>
+    <div>
+      <strong class="blog-link">Beyond Next-Token Prediction: Understanding Large Language Models</strong>
+      <div class="blog-desc">
+        Thoughts on transformer architectures, language
+        modelling, reasoning, and the emergence of
+        intelligence in large language models.
+      </div>
+    </div>
+  </li>
+
+</ul>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>Copyright &copy; Yashaswini Talakadu Vijaykumar 2026
+  &nbsp;&middot;&nbsp; Last updated December 2026</p>
+</div>
+
+<script>
+
+// Light and dark mode
+function toggleTheme() {
+  const html = document.documentElement;
+  const dark = html.getAttribute('data-theme') === 'dark';
+
+  html.setAttribute('data-theme', dark ? 'light' : 'dark');
+
+  document.getElementById('theme-icon').textContent =
+    dark ? '🌙' : '☀️';
+
+  document.getElementById('theme-label').textContent =
+    dark ? 'dark' : 'light';
+
+  localStorage.setItem('theme', dark ? 'light' : 'dark');
+}
+
+// Restore saved theme
+(function(){
+  const saved = localStorage.getItem('theme');
+
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('theme-icon').textContent = '☀️';
+    document.getElementById('theme-label').textContent = 'light';
+  }
+})();
+
+// Expandable abstracts and BibTeX
+function tog(btn, id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+
+  el.classList.toggle('open');
+
+  btn.textContent = el.classList.contains('open')
+    ? 'Hide'
+    : (id.startsWith('a') ? 'Abstract' : 'BibTeX');
+}
+
+// News section scrolling
+(function(){
+  const box = document.getElementById('news-box');
+  const wrap = document.getElementById('news-wrap');
+
+  if (!box || !wrap) return;
+
+  box.addEventListener('scroll', () => {
+    const atBottom =
+      box.scrollHeight - box.scrollTop <= box.clientHeight + 4;
+
+    wrap.classList.toggle('scrolled-end', atBottom);
+  });
+})();
+
+</script>
+</body>
+</html>
