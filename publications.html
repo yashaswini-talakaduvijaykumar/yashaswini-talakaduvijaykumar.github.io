@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications - Yashaswini Talakadu Vijaykumar</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Allura&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+
+<style>
+
+/* ── LIGHT MODE ── */
+:root {
+  --bg:      #ffffff;
+  --bg2:     #f5e8e8;
+  --bg3:     #e8d0d0;
+  --tan:     #D96868;
+  --green:   #4C5C2D;
+  --orange:  #6a7e3f;
+  --red:     #C9182C;
+  --red2:    #782832;
+  --tx:      #2a1010;
+  --txm:     #3a2020;
+  --txl:     #7a5050;
+  --nav-bg:  rgba(255,255,255,0.96);
+  --shadow:  rgba(217,104,104,.13);
+}
+
+/* ── DARK MODE ── */
+[data-theme="dark"] {
+  --bg:      #0a0a0a;
+  --bg2:     #111111;
+  --bg3:     #1c1c1c;
+  --tan:     #D96868;
+  --green:   #6a7e3f;
+  --orange:  #6a7e3f;
+  --red:     #C9182C;
+  --red2:    #782832;
+  --tx:      #eeeae2;
+  --txm:     #c8c4b8;
+  --txl:     #8a9e8e;
+  --nav-bg:  rgba(10,10,10,0.97);
+  --shadow:  rgba(0,0,0,.35);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Source Serif 4','Lora',Georgia,serif;
+  font-size:16px;
+  line-height:1.7;
+  color:var(--tx);
+  background:var(--bg);
+  max-width:920px;
+  margin:0 auto;
+  padding:0 28px 20px;
+  transition:background .25s,color .25s;
+}
+
+a {
+  color:var(--green);
+  text-decoration:none;
+}
+
+a:hover { text-decoration:underline; }
+
+/* ── NAV ── */
+
+nav {
+  position:sticky;
+  top:0;
+  background:var(--nav-bg);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--bg2);
+  padding:13px 28px;
+  margin:0 -28px;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  transition:background .25s,border-color .25s;
+}
+
+nav a {
+  font-family:'Lora',serif;
+  font-size:15px;
+  color:var(--txm);
+  margin-right:22px;
+  padding:2px 0;
+  border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+
+nav a.home {
+  color:var(--green);
+  font-weight:600;
+  margin-right:32px;
+}
+
+nav a.current {
+  color:var(--orange);
+  border-bottom-color:var(--orange);
+}
+
+nav a:hover {
+  color:var(--orange);
+  border-bottom-color:var(--orange);
+  text-decoration:none;
+}
+
+nav .sep {
+  color:var(--txl);
+  margin-right:22px;
+}
+
+/* ── DARK MODE BUTTON ── */
+
+#theme-btn {
+  margin-left:auto;
+  background:none;
+  border:1.5px solid var(--bg3);
+  border-radius:20px;
+  padding:3px 10px;
+  cursor:pointer;
+  font-size:13px;
+  color:var(--txl);
+  font-family:'Lora',serif;
+  transition:all .2s;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+#theme-btn:hover {
+  border-color:var(--orange);
+  color:var(--orange);
+}
+
+/* ── PAGE TITLE ── */
+
+.page-header {
+  margin:48px 0 32px;
+}
+
+.page-header h1 {
+  font-family:'Amiri',serif;
+  font-size:42px;
+  color:var(--green);
+  font-weight:700;
+  line-height:1.1;
+  margin-bottom:8px;
+}
+
+.page-header p {
+  font-size:15.5px;
+  color:var(--txm);
+  line-height:1.7;
+}
+
+/* ── SECTION HEADERS ── */
+
+h3.sec {
+  font-family:'Amiri',serif;
+  font-size:26px;
+  color:var(--green);
+  margin:44px 0 14px;
+  padding-bottom:5px;
+  border-bottom:1.5px solid var(--bg2);
+}
+
+/* ── PUBLICATIONS ── */
+
+.pub-note {
+  font-size:13px;
+  color:var(--txl);
+  margin-bottom:18px;
+}
+
+.pub-item {
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:20px;
+  padding:20px 0;
+  border-bottom:1px solid var(--bg2);
+  align-items:start;
+}
+
+.pub-thumb {
+  width:150px;
+  height:100px;
+  border-radius:4px;
+  border:1px solid var(--bg3);
+  background:var(--bg2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.pub-thumb img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.pub-thumb-placeholder {
+  font-size:11px;
+  color:var(--txl);
+  font-family:'Lora',serif;
+  font-style:italic;
+  text-align:center;
+  padding:8px;
+  line-height:1.4;
+}
+
+.pub-title {
+  font-family:'Lora',serif;
+  font-size:15px;
+  font-weight:600;
+  color:var(--tx);
+  line-height:1.4;
+  margin-bottom:4px;
+}
+
+.pub-title a {
+  color:var(--tx);
+  border-bottom:1px solid var(--bg2);
+}
+
+.pub-title a:hover {
+  color:var(--green);
+  text-decoration:none;
+  border-color:var(--tan);
+}
+
+.pub-authors {
+  font-size:13.5px;
+  color:var(--txl);
+  margin-bottom:2px;
+  line-height:1.5;
+}
+
+.pub-authors strong {
+  color:var(--green);
+}
+
+.pub-venue {
+  font-size:13.5px;
+  color:var(--txm);
+  font-style:italic;
+  margin-bottom:8px;
+}
+
+.pub-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+  font-size:13.5px;
+}
+
+.pub-actions a {
+  color:var(--green);
+  border-bottom:1px solid var(--tan);
+  padding-bottom:1px;
+}
+
+.pub-actions a:hover {
+  color:var(--orange);
+  border-color:var(--orange);
+  text-decoration:none;
+}
+
+.toggle-btn {
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-family:'Source Serif 4',serif;
+  font-size:13.5px;
+  color:var(--txl);
+  border-bottom:1px dotted var(--bg3);
+  padding:0;
+}
+
+.toggle-btn:hover {
+  color:var(--orange);
+}
+
+.collapsible {
+  display:none;
+}
+
+.collapsible.open {
+  display:block;
+}
+
+.collapsible p {
+  margin-top:10px;
+  font-size:14px;
+  color:var(--txm);
+  line-height:1.75;
+  background:var(--bg2);
+  padding:12px 14px;
+  border-left:3px solid var(--tan);
+  border-radius:0 4px 4px 0;
+}
+
+.collapsible pre {
+  margin-top:10px;
+  font-size:11px;
+  color:var(--txl);
+  background:var(--bg2);
+  padding:12px 14px;
+  border-left:3px solid var(--bg3);
+  border-radius:0 4px 4px 0;
+  overflow-x:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-family:'Courier New',monospace;
+  line-height:1.6;
+}
+
+/* ── FOOTER ── */
+
+.footer {
+  margin-top:40px;
+  text-align:center;
+  border-top:1px solid var(--bg2);
+  padding:16px 0 12px;
+}
+
+.footer p {
+  font-size:13px;
+  color:var(--txl);
+  font-family:'Lora',serif;
+  font-style:italic;
+}
+
+/* ── MOBILE ── */
+
+@media(max-width:680px) {
+  body { padding:0 18px 18px; }
+
+  nav {
+    margin:0 -18px;
+    padding:10px 18px;
+    gap:8px 14px;
+  }
+
+  nav a {
+    margin-right:0;
+    font-size:13px;
+  }
+
+  nav a.home {
+    flex-basis:100%;
+  }
+
+  #theme-btn {
+    margin-left:0;
+  }
+
+  .pub-item {
+    grid-template-columns:1fr;
+  }
+
+  .pub-thumb {
+    width:100%;
+    height:110px;
+  }
+
+  .page-header h1 {
+    font-size:32px;
+  }
+}
+
+</style>
+</head>
+
+<body id="page-top">
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a href="index.html" class="home">Yashaswini</a>
+  <a href="index.html#about">About</a>
+  <a href="publications.html" class="current">Publications</a>
+  <a href="index.html#talks">Talks</a>
+  <a href="index.html#news">News</a>
+  <a href="index.html#blog">Blog</a>
+
+  <button id="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">
+    <span id="theme-icon">🌙</span>
+    <span id="theme-label">dark</span>
+  </button>
+</nav>
+
+<!-- PAGE HEADER -->
+
+<div class="page-header">
+  <h1>Publications</h1>
+</div>
+
+<p class="pub-note">
+  For a complete and up-to-date list of my research publications,
+  please visit my
+  <a href="https://scholar.google.com/citations?user=WeLkQP8AAAAJ"
+     target="_blank" rel="noopener noreferrer">Google Scholar profile</a>.
+</p>
+
+<h3 class="sec" id="pubs">Journal Publications</h3>
+
+<!-- PUBLICATION 1 -->
+
+<div class="pub-item">
+
+  <div class="pub-thumb">
+    <span class="pub-thumb-placeholder">
+      EEG Signal Analysis<br>
+      Biomedical AI
+    </span>
+  </div>
+
+  <div>
+
+    <div class="pub-title">
+      <a href="https://ijariie.com/manuscript/28916"
+         target="_blank" rel="noopener noreferrer">
+        Development of EEG and Psycho Physiological Signals Analysis
+        for Emotional Strain &amp; Stress Recognition
+      </a>
+    </div>
+
+    <div class="pub-authors">
+      <strong>Yashaswini T V</strong>, Mahanthesha U
+    </div>
+
+    <div class="pub-venue">
+      <em>
+        International Journal of Advance Research and Innovative
+        Ideas in Education (IJARIIE), Vol. 12, Issue 5,
+        pp. 401–408, 2026.
+      </em>
+    </div>
+
+    <div class="pub-actions">
+
+      <a href="https://ijariie.com/manuscript/28916"
+         target="_blank" rel="noopener noreferrer">Paper</a>
+
+      <button class="toggle-btn"
+              onclick="tog(this,'abs1')"
+              aria-expanded="false">Summary</button>
+
+      <button class="toggle-btn"
+              onclick="tog(this,'bib1')"
+              aria-expanded="false">BibTeX</button>
+
+    </div>
+
+    <div class="collapsible" id="abs1">
+      <p>
+        This study investigates emotional stress recognition using
+        EEG recordings together with physiological signals.
+        It examines signal preprocessing and linear and nonlinear
+        feature extraction for distinguishing emotional states.
+        The study reports a classification accuracy of 82.7%
+        using an Elman classifier.
+      </p>
+    </div>
+
+    <div class="collapsible" id="bib1">
+<pre>@article{yashaswini2026eeg,
+  title={Development of EEG and Psycho Physiological Signals Analysis for Emotional Strain &amp; Stress Recognition},
+  author={{Yashaswini T V} and {Mahanthesha U}},
+  journal={International Journal of Advance Research and Innovative Ideas in Education},
+  volume={12},
+  number={5},
+  pages={401--408},
+  year={2026},
+  url={https://ijariie.com/manuscript/28916}
+}</pre>
+    </div>
+
+  </div>
+</div>
+
+<!-- PUBLICATION 2 -->
+
+<div class="pub-item">
+
+  <div class="pub-thumb">
+    <span class="pub-thumb-placeholder">
+      Hybrid Power Generation<br>
+      Embedded Systems
+    </span>
+  </div>
+
+  <div>
+
+    <div class="pub-title">
+      <a href="https://ijariie.com/manuscript/21165"
+         target="_blank" rel="noopener noreferrer">
+        Implementation of Hybrid Power Generation System
+        Using Arduino Controller
+      </a>
+    </div>
+
+    <div class="pub-authors">
+      Mahanthesha U, <strong>Yashaswini T V</strong>,
+      Avi Kumar, Boregowda H B
+    </div>
+
+    <div class="pub-venue">
+      <em>
+        International Journal of Advance Research and Innovative
+        Ideas in Education (IJARIIE), Vol. 9, Issue 4,
+        pp. 1155–1165, 2023.
+      </em>
+    </div>
+
+    <div class="pub-actions">
+
+      <a href="https://ijariie.com/manuscript/21165"
+         target="_blank" rel="noopener noreferrer">Paper</a>
+
+      <a href="https://ijariie.com/AdminUploadPdf/Implementation_of_Hybrid_Power_Generation_System_Using_Arduino_Controller_ijariie21187.pdf"
+         target="_blank" rel="noopener noreferrer">PDF</a>
+
+      <button class="toggle-btn"
+              onclick="tog(this,'abs2')"
+              aria-expanded="false">Summary</button>
+
+      <button class="toggle-btn"
+              onclick="tog(this,'bib2')"
+              aria-expanded="false">BibTeX</button>
+
+    </div>
+
+    <div class="collapsible" id="abs2">
+      <p>
+        This research presents an Arduino-controlled hybrid
+        electricity generation system combining multiple
+        energy sources. It explores the use of microcontroller-based
+        coordination to manage power generation and improve
+        continuity of supply under changing environmental conditions.
+      </p>
+    </div>
+
+    <div class="collapsible" id="bib2">
+<pre>@article{mahanthesha2023hybrid,
+  title={Implementation of Hybrid Power Generation System Using Arduino Controller},
+  author={{Mahanthesha U} and {Yashaswini T V} and {Avi Kumar} and {Boregowda H B}},
+  journal={International Journal of Advance Research and Innovative Ideas in Education},
+  volume={9},
+  number={4},
+  pages={1155--1165},
+  year={2023},
+  url={https://ijariie.com/manuscript/21165}
+}</pre>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+  <p>
+    Copyright &copy; Yashaswini Talakadu Vijaykumar 2026
+    &nbsp;&middot;&nbsp;
+    <a href="index.html">Back to main page</a>
+  </p>
+</div>
+
+<script>
+
+// Theme toggle
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  localStorage.setItem('theme', isDark ? 'light' : 'dark');
+
+  updateThemeButton();
+}
+
+function updateThemeButton() {
+  const isDark =
+    document.documentElement.getAttribute('data-theme') === 'dark';
+
+  document.getElementById('theme-icon').textContent =
+    isDark ? '☀️' : '🌙';
+
+  document.getElementById('theme-label').textContent =
+    isDark ? 'light' : 'dark';
+}
+
+// Load saved theme
+
+const savedTheme = localStorage.getItem('theme') || 'light';
+
+document.documentElement.setAttribute('data-theme', savedTheme);
+
+updateThemeButton();
+
+// Expand and collapse publication details
+
+function tog(btn,id) {
+  const el = document.getElementById(id);
+
+  if (!el) return;
+
+  const isOpen = el.classList.toggle('open');
+
+  btn.setAttribute('aria-expanded', String(isOpen));
+
+  btn.textContent = isOpen
+    ? 'Hide'
+    : (id.startsWith('abs') ? 'Summary' : 'BibTeX');
+}
+
+</script>
+
+</body>
+</html>
